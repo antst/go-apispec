@@ -32,6 +32,7 @@
     "schemas": {
       "inline_structs.Profile": {
         "type": "object",
+        "description": "Profile carries an inline anonymous struct field, a slice of inline structs,\nand a fixed-length array of inline structs.",
         "properties": {
           "corners": {
             "type": "array",

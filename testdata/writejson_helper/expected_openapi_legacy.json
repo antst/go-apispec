@@ -78,6 +78,7 @@
     "schemas": {
       "writejson_helper.CheckRoomHTTPResponse": {
         "type": "object",
+        "description": "CheckRoomHTTPResponse is the real success-path payload.",
         "properties": {
           "ok": {
             "type": "boolean"

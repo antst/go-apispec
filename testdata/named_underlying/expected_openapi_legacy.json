@@ -32,15 +32,18 @@
     "schemas": {
       "named_underlying.Record": {
         "type": "object",
+        "description": "Record carries fields of each defined \"other\"-kind type, including a POINTER to\none and two CONTAINERS of one, so the same defined type resolves via several\npaths — direct inline, pointer inline, and the schemaForOtherKind element path —\nand must yield the FULL underlying schema every time, independent of field\norder. The Handler field must be dropped, leaving no dangling $ref behind.",
         "properties": {
           "codes": {
             "type": "array",
+            "description": "array, items: integer",
             "items": {
               "type": "integer"
             }
           },
           "matrix": {
             "type": "array",
+            "description": "array of array of number",
             "items": {
               "type": "array",
               "items": {
@@ -50,12 +53,14 @@
           },
           "tags": {
             "type": "object",
+            "description": "object, additionalProperties: string",
             "additionalProperties": {
               "type": "string"
             }
           },
           "tagsList": {
             "type": "array",
+            "description": "array of (object, additionalProperties: string)",
             "items": {
               "type": "object",
               "additionalProperties": {
@@ -65,6 +70,7 @@
           },
           "tagsMap": {
             "type": "object",
+            "description": "object whose values are (object, additionalProperties: string)",
             "additionalProperties": {
               "type": "object",
               "additionalProperties": {
@@ -74,6 +80,7 @@
           },
           "tagsPtr": {
             "type": "object",
+            "description": "pointer is transparent -\u003e same object schema",
             "additionalProperties": {
               "type": "string"
             }

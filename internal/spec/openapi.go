@@ -90,6 +90,7 @@ type Operation struct {
 	Parameters   []Parameter            `yaml:"parameters,omitempty" json:"parameters,omitempty"`
 	RequestBody  *RequestBody           `yaml:"requestBody,omitempty" json:"requestBody,omitempty"`
 	Responses    map[string]Response    `yaml:"responses" json:"responses"`
+	Deprecated   bool                   `yaml:"deprecated,omitempty" json:"deprecated,omitempty"`
 	Security     []SecurityRequirement  `yaml:"security,omitempty" json:"security,omitempty"`
 	ExternalDocs *ExternalDocumentation `yaml:"externalDocs,omitempty" json:"externalDocs,omitempty"`
 }

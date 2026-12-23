@@ -212,6 +212,7 @@
     "schemas": {
       "security_bearer.PingResponse": {
         "type": "object",
+        "description": "PingResponse is the trivial success payload for /open/ping.",
         "properties": {
           "pong": {
             "type": "boolean"
@@ -223,6 +224,7 @@
       },
       "security_bearer.ProtectedResponse": {
         "type": "object",
+        "description": "ProtectedResponse is the payload for every /protected/* endpoint.",
         "properties": {
           "ok": {
             "type": "boolean"

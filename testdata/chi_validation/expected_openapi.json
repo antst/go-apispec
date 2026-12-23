@@ -38,6 +38,7 @@
     "schemas": {
       "chi_validation.CreateUser": {
         "type": "object",
+        "description": "CreateUser is the request body.",
         "properties": {
           "age": {
             "type": "integer",

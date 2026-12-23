@@ -107,7 +107,8 @@
         "type": "object",
         "properties": {
           "email": {
-            "type": "string"
+            "type": "string",
+            "format": "email"
           },
           "password": {
             "type": "string",
@@ -121,6 +122,7 @@
       },
       "github.com_antst_go-apispec_testdata_echo_handler_factory_models.User": {
         "type": "object",
+        "description": "User is the request/response payload for the user endpoints.",
         "properties": {
           "email": {
             "type": "string"

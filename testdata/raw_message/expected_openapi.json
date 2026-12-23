@@ -32,17 +32,24 @@
     "schemas": {
       "raw_message.Envelope": {
         "type": "object",
+        "description": "Envelope carries RawMessage in direct, pointer, and slice positions plus a\nplain []byte for contrast.",
         "properties": {
           "blob": {
             "type": "string",
-            "format": "byte"
+            "format": "byte",
+            "description": "plain []byte -\u003e base64 string (contrast)"
           },
           "items": {
             "type": "array",
+            "description": "array of arbitrary JSON -\u003e array of {}",
             "items": {}
           },
-          "optional": {},
-          "payload": {}
+          "optional": {
+            "description": "pointer is transparent -\u003e {}"
+          },
+          "payload": {
+            "description": "arbitrary JSON -\u003e {}"
+          }
         },
         "required": [
           "payload",

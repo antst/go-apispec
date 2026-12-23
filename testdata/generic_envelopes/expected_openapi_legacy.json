@@ -67,6 +67,7 @@
     "schemas": {
       "generic_envelopes.APIResponse_generic_envelopes.User": {
         "type": "object",
+        "description": "APIResponse is a single-parameter envelope (param T) — the already-working case,\nkept as a regression guard that positional and name-based binding agree for T.",
         "properties": {
           "data": {
             "$ref": "#/components/schemas/generic_envelopes.User"
@@ -82,6 +83,7 @@
       },
       "generic_envelopes.Order": {
         "type": "object",
+        "description": "Order is a second concrete payload, for the second type parameter.",
         "properties": {
           "id": {
             "type": "integer"
@@ -97,6 +99,7 @@
       },
       "generic_envelopes.Pair_generic_envelopes.User-generic_envelopes.Order": {
         "type": "object",
+        "description": "Pair is a two-parameter generic with NON-T/U/V parameter names. Positional\nT/U/V binding substitutes the wrong names; only name-based binding maps the\nfirst argument to K (First) and the second to V (Second).",
         "properties": {
           "first": {
             "$ref": "#/components/schemas/generic_envelopes.User"
@@ -112,6 +115,7 @@
       },
       "generic_envelopes.Pair_string-int": {
         "type": "object",
+        "description": "Pair is a two-parameter generic with NON-T/U/V parameter names. Positional\nT/U/V binding substitutes the wrong names; only name-based binding maps the\nfirst argument to K (First) and the second to V (Second).",
         "properties": {
           "first": {
             "type": "string"
@@ -127,6 +131,7 @@
       },
       "generic_envelopes.User": {
         "type": "object",
+        "description": "User is a concrete payload.",
         "properties": {
           "id": {
             "type": "integer"

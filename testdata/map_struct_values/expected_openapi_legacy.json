@@ -32,6 +32,7 @@
     "schemas": {
       "testdata_map_struct_values.Money": {
         "type": "object",
+        "description": "Money is the map value struct.",
         "properties": {
           "amount": {
             "type": "integer"
@@ -47,6 +48,7 @@
       },
       "testdata_map_struct_values.Wallet": {
         "type": "object",
+        "description": "Wallet holds several map-of-struct shapes.",
         "properties": {
           "balances": {
             "type": "object",

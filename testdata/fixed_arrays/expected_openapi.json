@@ -32,6 +32,7 @@
     "schemas": {
       "fixed_arrays.Point": {
         "type": "object",
+        "description": "Point is a struct element used inside a fixed-length array.",
         "properties": {
           "x": {
             "type": "number"
@@ -47,9 +48,11 @@
       },
       "fixed_arrays.Shape": {
         "type": "object",
+        "description": "Shape carries fixed-length arrays of varied element types alongside an\nunconstrained slice.",
         "properties": {
           "hash": {
             "type": "array",
+            "description": "array of 16 integers (byte ARRAY, not base64)",
             "items": {
               "type": "integer",
               "minimum": 0
@@ -59,6 +62,7 @@
           },
           "scores": {
             "type": "array",
+            "description": "array, minItems == maxItems == 3",
             "items": {
               "type": "integer"
             },
@@ -67,12 +71,14 @@
           },
           "tags": {
             "type": "array",
+            "description": "unconstrained array (contrast)",
             "items": {
               "type": "string"
             }
           },
           "vertices": {
             "type": "array",
+            "description": "array of $ref, minItems == maxItems == 4",
             "items": {
               "$ref": "#/components/schemas/fixed_arrays.Point"
             },

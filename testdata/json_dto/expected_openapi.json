@@ -53,6 +53,7 @@
     "schemas": {
       "json_dto.CopyDocumentRequest": {
         "type": "object",
+        "description": "CopyDocumentRequest is a typical multi-UUID-field request body. The fields\nare declared `string` because the wire format is JSON-string, but the\nhandler validates each as a UUID via uuid.Parse — flow analysis should\nback-propagate format: uuid to the schema field.",
         "properties": {
           "authorizationId": {
             "type": "string",
@@ -64,11 +65,13 @@
           },
           "expiresAt": {
             "type": "string",
-            "format": "date-time"
+            "format": "date-time",
+            "description": "Mixed-format example: tag overrides the schema when the runtime\nvalidation isn't a uuid.Parse-style call (here, it's just used as a\ntimestamp string downstream)."
           },
           "externalId": {
             "type": "string",
-            "format": "uuid"
+            "format": "uuid",
+            "description": "Field never consumed by a converter — flow analysis can't help here, so\nthe user opts in via the apispec struct tag."
           },
           "sourceId": {
             "type": "string",
@@ -89,6 +92,7 @@
       },
       "json_dto.CopyDocumentResponse": {
         "type": "object",
+        "description": "CopyDocumentResponse is returned on success. None of these fields are\nconverter-validated server-side, so we use the apispec tag to pin them.",
         "properties": {
           "createdAt": {
             "type": "string",

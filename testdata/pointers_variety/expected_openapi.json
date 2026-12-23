@@ -62,6 +62,7 @@
     "schemas": {
       "pointers_variety.Inner": {
         "type": "object",
+        "description": "Inner is a pointed-to struct.",
         "properties": {
           "code": {
             "type": "string"
@@ -73,6 +74,7 @@
       },
       "pointers_variety.Patch": {
         "type": "object",
+        "description": "Patch is a partial-update DTO where every field is an optional pointer.",
         "properties": {
           "count": {
             "type": "integer"

@@ -141,6 +141,7 @@
     "schemas": {
       "nested_http.GlobalInfo": {
         "type": "object",
+        "description": "GlobalInfo represents info from a package-level route.",
         "properties": {
           "version": {
             "type": "string"
@@ -152,6 +153,7 @@
       },
       "nested_http.HealthStatus": {
         "type": "object",
+        "description": "HealthStatus represents a health check response.",
         "properties": {
           "status": {
             "type": "string"
@@ -163,6 +165,7 @@
       },
       "nested_http.Item": {
         "type": "object",
+        "description": "Item represents an item entity.",
         "properties": {
           "id": {
             "type": "integer"
@@ -178,6 +181,7 @@
       },
       "nested_http.User": {
         "type": "object",
+        "description": "User represents a user entity.",
         "properties": {
           "id": {
             "type": "integer"

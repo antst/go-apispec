@@ -85,6 +85,7 @@
     "schemas": {
       "chi_middleware.Token": {
         "type": "object",
+        "description": "Token is the resource.",
         "properties": {
           "scope": {
             "type": "string"
