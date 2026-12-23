@@ -80,6 +80,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_gin_arrays.Point": {
         "type": "object",
+        "description": "Point is one element.",
         "properties": {
           "x": {
             "type": "integer"

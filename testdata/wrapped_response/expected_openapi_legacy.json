@@ -104,6 +104,7 @@
     "schemas": {
       "wrapped_response_common.Envelope": {
         "type": "object",
+        "description": "Envelope wraps every response in {message, data, code}. The Data field is\ninterface{} at the type-checker level — the concrete type is only knowable\nat the call site of RespondWithSuccess.",
         "properties": {
           "code": {
             "type": "integer"
@@ -148,6 +149,7 @@
       },
       "wrapped_response_transactions.ListTransactionResponse": {
         "type": "object",
+        "description": "ListTransactionResponse mirrors a real DTO: `Transactions []any`.",
         "properties": {
           "transactions": {
             "type": "array",

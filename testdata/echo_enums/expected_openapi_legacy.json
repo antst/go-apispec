@@ -121,6 +121,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_echo_enums.Account": {
         "type": "object",
+        "description": "Account is the resource: a Role enum field plus an oneof-validated plan.",
         "properties": {
           "active": {
             "type": "boolean"

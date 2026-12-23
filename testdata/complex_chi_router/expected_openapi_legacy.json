@@ -552,6 +552,7 @@
     "schemas": {
       "complex-chi-router_models.AuthResponse": {
         "type": "object",
+        "description": "AuthResponse represents the response for authentication operations",
         "properties": {
           "expires_at": {
             "type": "string",
@@ -572,6 +573,7 @@
       },
       "complex-chi-router_models.CreateUserRequest": {
         "type": "object",
+        "description": "CreateUserRequest represents the request payload for creating a user",
         "properties": {
           "age": {
             "type": "integer",
@@ -596,6 +598,7 @@
       },
       "complex-chi-router_models.ErrorResponse": {
         "type": "object",
+        "description": "ErrorResponse represents an error response",
         "properties": {
           "code": {
             "type": "integer"
@@ -614,6 +617,7 @@
       },
       "complex-chi-router_models.LoginRequest": {
         "type": "object",
+        "description": "LoginRequest represents the request payload for user login",
         "properties": {
           "email": {
             "type": "string",
@@ -631,6 +635,7 @@
       },
       "complex-chi-router_models.Pagination": {
         "type": "object",
+        "description": "Pagination represents pagination information",
         "properties": {
           "limit": {
             "type": "integer",
@@ -657,6 +662,7 @@
       },
       "complex-chi-router_models.RefreshTokenRequest": {
         "type": "object",
+        "description": "RefreshTokenRequest represents the request payload for token refresh",
         "properties": {
           "refresh_token": {
             "type": "string"
@@ -668,6 +674,7 @@
       },
       "complex-chi-router_models.RegisterRequest": {
         "type": "object",
+        "description": "RegisterRequest represents the request payload for user registration",
         "properties": {
           "age": {
             "type": "integer",
@@ -697,6 +704,7 @@
       },
       "complex-chi-router_models.UpdateUserRequest": {
         "type": "object",
+        "description": "UpdateUserRequest represents the request payload for updating a user",
         "properties": {
           "age": {
             "type": "integer",
@@ -704,7 +712,8 @@
             "maximum": 120
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "format": "email"
           },
           "name": {
             "type": "string",
@@ -723,6 +732,7 @@
       },
       "complex-chi-router_models.User": {
         "type": "object",
+        "description": "User represents a user in the system",
         "properties": {
           "age": {
             "type": "integer",
@@ -776,6 +786,7 @@
       },
       "complex-chi-router_models.UserListResponse": {
         "type": "object",
+        "description": "UserListResponse represents the response for listing users",
         "properties": {
           "pagination": {
             "$ref": "#/components/schemas/complex-chi-router_models.Pagination"

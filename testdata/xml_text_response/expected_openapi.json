@@ -59,6 +59,7 @@
     "schemas": {
       "xml_text_response.Note": {
         "type": "object",
+        "description": "Note is serialised as XML.",
         "properties": {
           "body": {
             "type": "string"

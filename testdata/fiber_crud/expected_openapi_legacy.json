@@ -169,6 +169,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_fiber_crud.Task": {
         "type": "object",
+        "description": "Task is the resource.",
         "properties": {
           "done": {
             "type": "boolean"

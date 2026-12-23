@@ -118,6 +118,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_fiber_resource.Geo": {
         "type": "object",
+        "description": "Geo is an optional nested location.",
         "properties": {
           "lat": {
             "type": "number"
@@ -133,6 +134,7 @@
       },
       "github.com_antst_go-apispec_testdata_fiber_resource.Store": {
         "type": "object",
+        "description": "Store has pointer (optional) fields, a nested object, and a map field.",
         "properties": {
           "hours": {
             "type": "object",

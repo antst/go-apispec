@@ -778,7 +778,11 @@ func processTypes(file *ast.File, info *types.Info, pkgName string, fset *token.
 
 		for _, spec := range genDecl.Specs {
 			if tspec, ok := spec.(*ast.TypeSpec); ok {
-				processTypeSpec(tspec, info, pkgName, fset, f, allTypeMethods, allTypes, metadata, false)
+				var parentDoc *ast.CommentGroup
+				if len(genDecl.Specs) == 1 {
+					parentDoc = genDecl.Doc
+				}
+				processTypeSpec(tspec, parentDoc, info, pkgName, fset, f, allTypeMethods, allTypes, metadata, false)
 			}
 		}
 	}
@@ -791,7 +795,7 @@ func processTypes(file *ast.File, info *types.Info, pkgName string, fset *token.
 // When local is true the spec came from inside a function body; such a type is
 // only added if its name isn't already taken by a package-level type in this
 // file, so a real package type is never shadowed by a function-local one.
-func processTypeSpec(tspec *ast.TypeSpec, info *types.Info, pkgName string, fset *token.FileSet, f *File, allTypeMethods map[string][]Method, allTypes map[string]*Type, metadata *Metadata, local bool) {
+func processTypeSpec(tspec *ast.TypeSpec, parentDoc *ast.CommentGroup, info *types.Info, pkgName string, fset *token.FileSet, f *File, allTypeMethods map[string][]Method, allTypes map[string]*Type, metadata *Metadata, local bool) {
 	// Skip mock/fake/stub types
 	if isMockName(tspec.Name.Name) {
 		return
@@ -812,8 +816,12 @@ func processTypeSpec(tspec *ast.TypeSpec, info *types.Info, pkgName string, fset
 		Scope: metadata.StringPool.Get(getScope(tspec.Name.Name)),
 	}
 
-	// Extract comments
-	t.Comments = metadata.StringPool.Get(getComments(tspec))
+	// Extract comments (prefer TypeSpec doc/comment, fall back to enclosing GenDecl doc)
+	typeComment := getComments(tspec)
+	if typeComment == "" && parentDoc != nil {
+		typeComment = strings.TrimSpace(parentDoc.Text())
+	}
+	t.Comments = metadata.StringPool.Get(typeComment)
 
 	// Process type kind
 	processTypeKind(tspec, info, pkgName, fset, t, allTypes, metadata)
@@ -842,7 +850,11 @@ func processLocalTypes(file *ast.File, info *types.Info, pkgName string, fset *t
 			}
 			for _, spec := range gd.Specs {
 				if tspec, ok := spec.(*ast.TypeSpec); ok {
-					processTypeSpec(tspec, info, pkgName, fset, f, allTypeMethods, allTypes, metadata, true)
+					var parentDoc *ast.CommentGroup
+					if len(gd.Specs) == 1 {
+						parentDoc = gd.Doc
+					}
+					processTypeSpec(tspec, parentDoc, info, pkgName, fset, f, allTypeMethods, allTypes, metadata, true)
 				}
 			}
 			return true

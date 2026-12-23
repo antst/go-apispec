@@ -30,8 +30,11 @@ const apispecTagKey = "apispec"
 // are read off a blank marker field — `_ struct{} `apispec:"..."“ — since
 // Go struct tags are inherently field-scoped.
 type apispecTag struct {
-	Type   string
-	Format string
+	Type        string
+	Format      string
+	Description string
+	Title       string
+	Example     string
 
 	// MinProperties mirrors the OpenAPI keyword: when non-nil, the parent
 	// schema must have at least this many properties set. Pointer so we can
@@ -82,6 +85,12 @@ func parseAPISpecTag(rawTag string) *apispecTag {
 			t.Format = val
 		case "type":
 			t.Type = val
+		case "description", "desc":
+			t.Description = val
+		case "title":
+			t.Title = val
+		case "example":
+			t.Example = val
 		case "minProperties":
 			n, err := strconv.Atoi(val)
 			if err != nil || n < 0 {
@@ -92,7 +101,7 @@ func parseAPISpecTag(rawTag string) *apispecTag {
 			t.AnyOf = splitAnyOfFields(val)
 		}
 	}
-	if t.Type == "" && t.Format == "" && t.MinProperties == nil && len(t.AnyOf) == 0 {
+	if t.Type == "" && t.Format == "" && t.Description == "" && t.Title == "" && t.Example == "" && t.MinProperties == nil && len(t.AnyOf) == 0 {
 		return nil
 	}
 	return t
@@ -127,6 +136,15 @@ func applyAPISpecTag(schema *Schema, t *apispecTag) {
 	}
 	if t.Format != "" {
 		schema.Format = t.Format
+	}
+	if t.Description != "" {
+		schema.Description = t.Description
+	}
+	if t.Title != "" {
+		schema.Title = t.Title
+	}
+	if t.Example != "" {
+		schema.Example = parseTypedLiteral(schema.Type, t.Example)
 	}
 }
 

@@ -32,6 +32,7 @@
     "schemas": {
       "nested_arrays.Cell": {
         "type": "object",
+        "description": "Cell is the matrix element struct.",
         "properties": {
           "value": {
             "type": "integer"
@@ -43,6 +44,7 @@
       },
       "nested_arrays.Grid": {
         "type": "object",
+        "description": "Grid holds nested-slice fields of primitives and structs.",
         "properties": {
           "cells": {
             "type": "array",

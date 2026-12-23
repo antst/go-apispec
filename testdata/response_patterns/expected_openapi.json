@@ -682,6 +682,7 @@
     "schemas": {
       "APIResponse_response_patterns.User": {
         "type": "object",
+        "description": "APIResponse is a generic response wrapper.",
         "properties": {
           "data": {
             "$ref": "#/components/schemas/response_patterns.User"
@@ -696,6 +697,7 @@
       },
       "PagedList_response_patterns.User": {
         "type": "object",
+        "description": "PagedList wraps items with pagination.",
         "properties": {
           "items": {
             "type": "array",
@@ -718,6 +720,7 @@
       },
       "response_patterns.AppConfig": {
         "type": "object",
+        "description": "AppConfig is a config model loaded from file, not from request body.",
         "properties": {
           "debug": {
             "type": "boolean"
@@ -733,6 +736,7 @@
       },
       "response_patterns.ErrorResponse": {
         "type": "object",
+        "description": "ErrorResponse is an error model.",
         "properties": {
           "code": {
             "type": "integer"
@@ -752,6 +756,7 @@
       },
       "response_patterns.FileMetadata": {
         "type": "object",
+        "description": "FileMetadata holds info about a file.",
         "properties": {
           "name": {
             "type": "string"
@@ -771,6 +776,7 @@
       },
       "response_patterns.NewsletterSubscription": {
         "type": "object",
+        "description": "NewsletterSubscription has dive-validated email list.",
         "properties": {
           "emails": {
             "type": "array",
@@ -799,6 +805,7 @@
       },
       "response_patterns.PaginatedResponse": {
         "type": "object",
+        "description": "PaginatedResponse wraps a list with pagination info.",
         "properties": {
           "items": {
             "type": "array",
@@ -821,6 +828,7 @@
       },
       "response_patterns.User": {
         "type": "object",
+        "description": "User is a standard JSON model.",
         "properties": {
           "email": {
             "type": "string"

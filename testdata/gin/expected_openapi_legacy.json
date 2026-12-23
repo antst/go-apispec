@@ -230,6 +230,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_gin.User": {
         "type": "object",
+        "description": "User represents a user model.",
         "properties": {
           "id": {
             "type": "integer"

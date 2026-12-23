@@ -233,6 +233,7 @@
       },
       "gin.User": {
         "type": "object",
+        "description": "User represents a user model.",
         "properties": {
           "id": {
             "type": "integer"

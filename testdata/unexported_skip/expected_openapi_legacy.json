@@ -32,18 +32,23 @@
     "schemas": {
       "unexported_skip.Account": {
         "type": "object",
+        "description": "Account mixes exported, unexported, json:\"-\", json:\"-,\" and ,string fields.",
         "properties": {
           "-": {
-            "type": "string"
+            "type": "string",
+            "description": "literal field name \"-\" — must be KEPT"
           },
           "Balance": {
-            "type": "string"
+            "type": "string",
+            "description": "quoted-string number — {type:string}, name \"Balance\""
           },
           "active": {
-            "type": "string"
+            "type": "string",
+            "description": "quoted-string bool — {type:string}"
           },
           "capped": {
-            "type": "string"
+            "type": "string",
+            "description": ",string + numeric validate → clean {type:string}, no maxLength"
           },
           "createdBy": {
             "type": "string"
@@ -55,10 +60,12 @@
             "type": "string"
           },
           "ratio": {
-            "type": "string"
+            "type": "string",
+            "description": "quoted-string number under explicit json name"
           },
           "tier": {
             "type": "string",
+            "description": "named-int enum + ,string → {type:string, enum:[\"0\",\"1\",\"2\"]}",
             "enum": [
               "0",
               "1",
@@ -67,6 +74,7 @@
           },
           "tiers": {
             "type": "array",
+            "description": ",string is IGNORED on a slice → array of RAW int enum [0,1,2]",
             "items": {
               "type": "integer",
               "enum": [

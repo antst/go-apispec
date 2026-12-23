@@ -317,6 +317,7 @@
     "schemas": {
       "echo.CreateUserRequest": {
         "type": "object",
+        "description": "CreateUserRequest is the payload for creating a new user.",
         "properties": {
           "age": {
             "type": "integer",
@@ -334,6 +335,7 @@
       },
       "echo.ErrorResponse": {
         "type": "object",
+        "description": "ErrorResponse is a standard error response.",
         "properties": {
           "code": {
             "type": "integer"
@@ -353,6 +355,7 @@
       },
       "echo.SuccessResponse": {
         "type": "object",
+        "description": "SuccessResponse is a standard success response.",
         "properties": {
           "data": {
             "type": "object"
@@ -371,6 +374,7 @@
       },
       "echo.UpdateUserRequest": {
         "type": "object",
+        "description": "UpdateUserRequest is the payload for updating an existing user.",
         "properties": {
           "age": {
             "type": "integer"
@@ -382,6 +386,7 @@
       },
       "echo.User": {
         "type": "object",
+        "description": "User represents a user in the system.",
         "properties": {
           "age": {
             "type": "integer"

@@ -32,6 +32,7 @@
     "schemas": {
       "numeric_types.Metrics": {
         "type": "object",
+        "description": "Metrics carries one field per numeric kind.",
         "properties": {
           "byteVal": {
             "type": "integer",

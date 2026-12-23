@@ -106,6 +106,7 @@
     "schemas": {
       "mux_subrouter.Repo": {
         "type": "object",
+        "description": "Repo is the resource.",
         "properties": {
           "id": {
             "type": "integer"

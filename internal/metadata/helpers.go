@@ -176,10 +176,24 @@ func getComments(node ast.Node) string {
 			comments = append(comments, strings.TrimSpace(n.Comment.Text()))
 		}
 		return strings.Join(comments, "\n")
-	case *ast.ValueSpec:
+	case *ast.TypeSpec:
+		var comments []string
 		if n.Doc != nil {
-			return strings.TrimSpace(n.Doc.Text())
+			comments = append(comments, strings.TrimSpace(n.Doc.Text()))
 		}
+		if n.Comment != nil {
+			comments = append(comments, strings.TrimSpace(n.Comment.Text()))
+		}
+		return strings.Join(comments, "\n")
+	case *ast.ValueSpec:
+		var comments []string
+		if n.Doc != nil {
+			comments = append(comments, strings.TrimSpace(n.Doc.Text()))
+		}
+		if n.Comment != nil {
+			comments = append(comments, strings.TrimSpace(n.Comment.Text()))
+		}
+		return strings.Join(comments, "\n")
 	}
 	return ""
 }

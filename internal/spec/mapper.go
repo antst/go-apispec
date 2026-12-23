@@ -469,6 +469,9 @@ func buildPathsFromRoutes(routes []*RouteInfo, cfg *APISpecConfig) map[string]Pa
 		// Add responses
 		operation.Responses = buildResponses(route.Response)
 
+		// Enrich operation with structured GoDoc tags (@param, @tag, @throws/@response, Deprecated:)
+		applyOperationDocEnrichment(operation, extractRawDocComment(route))
+
 		// Set operation on path item
 		setOperationOnPathItem(&pathItem, route.Method, operation)
 		paths[openAPIPath] = pathItem
@@ -1217,6 +1220,7 @@ func generateStructSchema(usedTypes map[string]*Schema, key string, typ *metadat
 		Properties: make(map[string]*Schema),
 		Required:   []string{},
 	}
+	applyStructDoc(schema, getStringFromPool(meta, typ.Comments))
 
 	pkgName := getStringFromPool(meta, typ.Pkg)
 
@@ -1420,8 +1424,11 @@ func generateStructSchema(usedTypes map[string]*Schema, key string, typ *metadat
 			applyJSONStringOption(fieldSchema)
 		}
 
+		// Apply GoDoc field comments (doc + inline), @example/example/default tags, and Deprecated:.
+		applyFieldDocAndTags(fieldSchema, getStringFromPool(meta, field.Comments), fieldTagStr)
+
 		// `apispec:"..."` is the user's explicit override — applied last so it
-		// wins over both validator constraints and Go-type-derived defaults.
+		// wins over GoDoc comments, validator constraints, and Go-type-derived defaults.
 		applyAPISpecTag(fieldSchema, parseAPISpecTag(fieldTagStr))
 
 		// Detect and apply enum values from constants if no enum was specified in tags
@@ -1451,6 +1458,7 @@ func generateStructSchema(usedTypes map[string]*Schema, key string, typ *metadat
 							enumValues = stringifyEnumValues(enumValues)
 						}
 						fieldSchema.Enum = enumValues
+						appendEnumComments(fieldSchema, originalFieldType, pkgName, meta)
 					}
 				}
 			}
@@ -1960,37 +1968,20 @@ func extractValidationConstraints(tag string) *ValidationConstraints {
 	constraints := &ValidationConstraints{}
 
 	// Parse binding tag (Gin's validation tag — uses same syntax as go-playground/validator)
-	if strings.Contains(tag, "binding:") {
-		parts := strings.Split(tag, "binding:")
-		if len(parts) > 1 {
-			bindingTag := strings.Trim(parts[1], "\"")
-			// Trim at next space-delimited tag boundary
-			if idx := strings.Index(bindingTag, "\" "); idx >= 0 {
-				bindingTag = bindingTag[:idx]
-			}
-			if strings.Contains(bindingTag, "required") {
-				constraints.Required = true
-			}
+	if bindingTag := extractStructTagValue(tag, "binding"); bindingTag != "" {
+		rules := getCachedMapperRegex(`([a-zA-Z_][a-zA-Z0-9_]*(?:=(?:[^,{}]|{[^}]*})*)?)`).FindAllStringSubmatch(bindingTag, -1)
+		for _, ruleSet := range rules {
+			rule := strings.TrimSpace(ruleSet[1])
+			applyValidationRule(rule, constraints)
 		}
 	}
 
 	// Parse validate tag (common validation libraries like go-playground/validator)
-	if strings.Contains(tag, "validate:") {
-		parts := strings.Split(tag, "validate:")
-		if len(parts) > 1 {
-			validateTag := strings.Trim(parts[1], "\"")
-
-			// Parse common validation rules - improved regex to handle various formats
-			// Matches: required, email, min=5, max=10, len=8, regexp=^[a-z]{2,3}$, oneof=val1 val2, etc.
-			// This regex captures validation rules more accurately:
-			// - Simple rules: required, email, url, etc.
-			// - Rules with values: min=5, max=10, len=8
-			// - Rules with complex values: regexp=^[a-z]{2,3}$, oneof=val1 val2 val3
-			rules := getCachedMapperRegex(`([a-zA-Z_][a-zA-Z0-9_]*(?:=(?:[^,{}]|{[^}]*})*)?)`).FindAllStringSubmatch(validateTag, -1)
-			for _, ruleSet := range rules {
-				rule := strings.TrimSpace(ruleSet[1])
-				applyValidationRule(rule, constraints)
-			}
+	if validateTag := extractStructTagValue(tag, "validate"); validateTag != "" {
+		rules := getCachedMapperRegex(`([a-zA-Z_][a-zA-Z0-9_]*(?:=(?:[^,{}]|{[^}]*})*)?)`).FindAllStringSubmatch(validateTag, -1)
+		for _, ruleSet := range rules {
+			rule := strings.TrimSpace(ruleSet[1])
+			applyValidationRule(rule, constraints)
 		}
 	}
 	// Parse custom validation tags
@@ -2036,7 +2027,7 @@ func extractValidationConstraints(tag string) *ValidationConstraints {
 	// Check if any constraints were found
 	if constraints.MinLength == nil && constraints.MaxLength == nil &&
 		constraints.Min == nil && constraints.Max == nil &&
-		constraints.Pattern == "" && !constraints.Required && len(constraints.Enum) == 0 {
+		constraints.Pattern == "" && constraints.Format == "" && !constraints.Required && len(constraints.Enum) == 0 {
 		return nil
 	}
 
@@ -2925,20 +2916,13 @@ func isInSameGroupAsTypedConstant(groupIndex int, targetType string, variables m
 // and splits it into summary (first sentence) and description (full text).
 // Returns empty strings if no comment is found.
 // lookupFuncComment searches a package for a function's doc comment.
-func lookupFuncComment(pkg *metadata.Package, funcName, recvType string, sp *metadata.StringPool) (string, string) {
+func lookupRawFuncComment(pkg *metadata.Package, funcName, recvType string, sp *metadata.StringPool) string {
 	for _, file := range pkg.Files {
-		// Free functions are recorded in file.Functions.
 		if fn, exists := file.Functions[funcName]; exists {
 			if comment := sp.GetString(fn.Comments); comment != "" {
-				return splitDocComment(comment)
+				return comment
 			}
 		}
-		// Method handlers live on their receiver type, not in file.Functions —
-		// resolve the comment via the type's method records. recvType (the
-		// handler's receiver) is matched case-insensitively because the function
-		// path renders it lower-cased ("handler"), while the type is "Handler";
-		// an empty recvType (free-function route) matches no type, so the scan
-		// is a no-op there.
 		if recvType == "" {
 			continue
 		}
@@ -2951,12 +2935,12 @@ func lookupFuncComment(pkg *metadata.Package, funcName, recvType string, sp *met
 					continue
 				}
 				if comment := sp.GetString(typ.Methods[i].Comments); comment != "" {
-					return splitDocComment(comment)
+					return comment
 				}
 			}
 		}
 	}
-	return "", ""
+	return ""
 }
 
 // parseFuncNameAndPackage extracts the bare function name and package prefix
@@ -2974,19 +2958,14 @@ func parseFuncNameAndPackage(function string) (funcName, pkgPrefix string) {
 	return funcName, pkgPrefix
 }
 
-func extractDocComment(route *RouteInfo) (summary, description string) {
+func extractRawDocComment(route *RouteInfo) string {
 	if route == nil || route.Metadata == nil || route.Metadata.StringPool == nil {
-		return "", ""
+		return ""
 	}
 
 	funcName, pkgPrefix := parseFuncNameAndPackage(route.Function)
 	sp := route.Metadata.StringPool
 
-	// For a method handler the receiver type follows the TypeSep in the
-	// function path (e.g. ".../echo-->handler.GetUsers" -> "handler"); used to
-	// resolve the method's doc comment off its type. The package path itself
-	// contains dots, so split on TypeSep first, then take the final dot-segment
-	// (handles "...-->main.deps.DocumentHandler").
 	recvType := pkgPrefix
 	if i := strings.LastIndex(recvType, TypeSep); i >= 0 {
 		recvType = recvType[i+len(TypeSep):]
@@ -2996,35 +2975,40 @@ func extractDocComment(route *RouteInfo) (summary, description string) {
 	}
 	recvType = strings.TrimPrefix(recvType, "*")
 
-	// First pass: use route.Package if available (most precise).
 	if route.Package != "" {
 		if pkg, ok := route.Metadata.Packages[route.Package]; ok {
-			if s, d := lookupFuncComment(pkg, funcName, recvType, sp); s != "" || d != "" {
-				return s, d
+			if raw := lookupRawFuncComment(pkg, funcName, recvType, sp); raw != "" {
+				return raw
 			}
 		}
 	}
 
-	// Second pass: match by pkgPrefix suffix against metadata package keys.
-	// Handles cases like pkgPrefix="users.UserHandler" matching package "users".
 	if pkgPrefix != "" {
 		for pkgName, pkg := range route.Metadata.Packages {
 			if !strings.HasSuffix(pkgPrefix, pkgName) && !strings.HasSuffix(pkgName, pkgPrefix) {
 				continue
 			}
-			if s, d := lookupFuncComment(pkg, funcName, recvType, sp); s != "" || d != "" {
-				return s, d
+			if raw := lookupRawFuncComment(pkg, funcName, recvType, sp); raw != "" {
+				return raw
 			}
 		}
 	}
 
-	// Fallback: search all packages (for cases where package prefix doesn't match)
 	for _, pkg := range route.Metadata.Packages {
-		if s, d := lookupFuncComment(pkg, funcName, recvType, sp); s != "" || d != "" {
-			return s, d
+		if raw := lookupRawFuncComment(pkg, funcName, recvType, sp); raw != "" {
+			return raw
 		}
 	}
-	return "", ""
+	return ""
+}
+
+func extractDocComment(route *RouteInfo) (summary, description string) {
+	raw := extractRawDocComment(route)
+	if raw == "" {
+		return "", ""
+	}
+	parsed := parseGoDoc(raw)
+	return parsed.Summary, parsed.Description
 }
 
 // splitDocComment splits a Go doc comment into summary and description.
@@ -3038,9 +3022,13 @@ func splitDocComment(comment string) (summary, description string) {
 		return "", ""
 	}
 
-	// Find the first sentence boundary
+	// Find the first sentence boundary (English ". " / ".\n" or Chinese "。")
 	summary = comment
 	for i, r := range comment {
+		if r == '。' {
+			summary = comment[:i+len("。")]
+			break
+		}
 		if r == '.' && i+1 < len(comment) {
 			next := comment[i+1]
 			if next == ' ' || next == '\n' || next == '\r' {
@@ -3051,7 +3039,13 @@ func splitDocComment(comment string) (summary, description string) {
 	}
 
 	// If the summary IS the full comment (single sentence), don't duplicate
-	if strings.TrimSpace(strings.TrimSuffix(summary, ".")) == strings.TrimSpace(strings.TrimSuffix(comment, ".")) {
+	trimDot := func(s string) string {
+		s = strings.TrimSpace(s)
+		s = strings.TrimSuffix(s, ".")
+		s = strings.TrimSuffix(s, "。")
+		return strings.TrimSpace(s)
+	}
+	if trimDot(summary) == trimDot(comment) {
 		return summary, ""
 	}
 
