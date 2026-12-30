@@ -166,6 +166,7 @@
     "schemas": {
       "chi_crud.Widget": {
         "type": "object",
+        "description": "Widget is the resource.",
         "properties": {
           "color": {
             "type": "string"

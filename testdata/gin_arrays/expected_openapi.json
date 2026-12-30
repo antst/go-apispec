@@ -83,6 +83,7 @@
       },
       "gin_arrays.Point": {
         "type": "object",
+        "description": "Point is one element.",
         "properties": {
           "x": {
             "type": "integer"

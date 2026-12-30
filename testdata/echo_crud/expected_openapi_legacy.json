@@ -175,6 +175,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_echo_crud.Book": {
         "type": "object",
+        "description": "Book is the resource.",
         "properties": {
           "author": {
             "type": "string"

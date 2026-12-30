@@ -158,6 +158,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_gin_groups.Article": {
         "type": "object",
+        "description": "Article is the resource — note the []string and []Tag array fields.",
         "properties": {
           "authors": {
             "type": "array",
@@ -191,6 +192,7 @@
       },
       "github.com_antst_go-apispec_testdata_gin_groups.ArticleList": {
         "type": "object",
+        "description": "ArticleList is a paginated response envelope with an array of items.",
         "properties": {
           "items": {
             "type": "array",
@@ -213,6 +215,7 @@
       },
       "github.com_antst_go-apispec_testdata_gin_groups.Tag": {
         "type": "object",
+        "description": "Tag is a nested object used inside Article.",
         "properties": {
           "key": {
             "type": "string"

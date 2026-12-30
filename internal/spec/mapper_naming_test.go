@@ -84,7 +84,8 @@ func TestExtractValidationConstraints_EmailFormatOnly(t *testing.T) {
 	// because the final nil check does not include Format in its conditions.
 	// This documents the current behavior.
 	result := extractValidationConstraints(`validate:"email"`)
-	assert.Nil(t, result, "format-only constraint returns nil due to nil check omitting Format")
+	assert.NotNil(t, result, "format-only constraint should be preserved")
+	assert.Equal(t, "email", result.Format)
 }
 
 func TestExtractValidationConstraints_EmailFormatWithRequired(t *testing.T) {

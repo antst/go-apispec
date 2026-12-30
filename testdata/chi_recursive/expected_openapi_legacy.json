@@ -69,6 +69,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_chi_recursive.Category": {
         "type": "object",
+        "description": "Category is a recursive tree node: Children are Categories, Parent points to\none (a nullable self-reference).",
         "properties": {
           "children": {
             "type": "array",
@@ -94,6 +95,7 @@
       },
       "github.com_antst_go-apispec_testdata_chi_recursive.Comment": {
         "type": "object",
+        "description": "Comment is recursive through a pointer slice (threaded replies).",
         "properties": {
           "body": {
             "type": "string"

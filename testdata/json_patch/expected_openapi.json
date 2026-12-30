@@ -71,6 +71,7 @@
     "schemas": {
       "json_patch.UpdateDocumentRequest": {
         "type": "object",
+        "description": "UpdateDocumentRequest mirrors the alkem-io/file-service-go PATCH body. All\nthree fields are optional individually, but at least one must be present —\nexpressed via minProperties=1 plus an explicit anyOf listing the eligible\nfields. Both annotations are emitted; clients that only honour one of the\ntwo still get the constraint enforced.\n\nFields are pointer-typed so \"absent in JSON\" (nil) is distinguishable from\n\"present but empty\" (non-nil pointer to \"\"). That matches OpenAPI anyOf\nsemantics, which check property presence, not value emptiness — runtime\nvalidation below mirrors the same rule.",
         "anyOf": [
           {
             "required": [
@@ -104,6 +105,7 @@
       },
       "json_patch.UpdateDocumentResponse": {
         "type": "object",
+        "description": "UpdateDocumentResponse is unconstrained — the marker only goes on inputs\nwhere \"at least one field\" is the contract.",
         "properties": {
           "ok": {
             "type": "boolean"

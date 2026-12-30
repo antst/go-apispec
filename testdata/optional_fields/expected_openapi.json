@@ -52,24 +52,30 @@
     "schemas": {
       "optional_fields.Registration": {
         "type": "object",
+        "description": "Registration mixes required and optional fields.",
         "properties": {
           "age": {
-            "type": "integer"
+            "type": "integer",
+            "description": "optional"
           },
           "email": {
-            "type": "string"
+            "type": "string",
+            "description": "required (no omitempty)"
           },
           "nickname": {
-            "type": "string"
+            "type": "string",
+            "description": "optional"
           },
           "referral": {
             "type": "string"
           },
           "username": {
-            "type": "string"
+            "type": "string",
+            "description": "required"
           },
           "verified": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "required (no omitempty)"
           }
         },
         "required": [

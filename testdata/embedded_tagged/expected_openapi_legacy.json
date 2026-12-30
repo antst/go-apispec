@@ -32,6 +32,7 @@
     "schemas": {
       "testdata_embedded_tagged.Document": {
         "type": "object",
+        "description": "Document mixes every embed/field kind.",
         "properties": {
           "createdAt": {
             "type": "string"
@@ -40,9 +41,11 @@
             "type": "string"
           },
           "meta": {
+            "description": "Base",
             "$ref": "#/components/schemas/testdata_embedded_tagged.Meta"
           },
           "secrets": {
+            "description": "Base",
             "$ref": "#/components/schemas/testdata_embedded_tagged.secretBag"
           },
           "title": {
@@ -59,6 +62,7 @@
       },
       "testdata_embedded_tagged.Meta": {
         "type": "object",
+        "description": "Meta is embedded WITH a json name, so it is marshaled as a nested object under\n\"meta\" rather than flattened. Its own fields stay inside that object.",
         "properties": {
           "author": {
             "type": "string"
@@ -74,6 +78,7 @@
       },
       "testdata_embedded_tagged.secretBag": {
         "type": "object",
+        "description": "secretBag is an UNEXPORTED struct type embedded WITH a json name. encoding/json\nmarshals a json-named anonymous embed regardless of the type's exportedness, so\nit appears nested under \"secrets\" — the analyzer must not drop it as unexported.",
         "properties": {
           "token": {
             "type": "string"

@@ -32,6 +32,7 @@
     "schemas": {
       "arrays_variety.Dataset": {
         "type": "object",
+        "description": "Dataset carries several array shapes.",
         "properties": {
           "names": {
             "type": "array",
@@ -67,6 +68,7 @@
       },
       "arrays_variety.Tag": {
         "type": "object",
+        "description": "Tag is a struct element.",
         "properties": {
           "key": {
             "type": "string"

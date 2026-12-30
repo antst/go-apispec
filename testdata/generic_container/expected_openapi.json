@@ -32,9 +32,11 @@
     "schemas": {
       "generic_container.Holder": {
         "type": "object",
+        "description": "Holder fields each instantiate a generic defined-\"other\" type in a different\nposition.",
         "properties": {
           "batches": {
             "type": "array",
+            "description": "slice -\u003e array of object{additionalProperties: boolean}",
             "items": {
               "type": "object",
               "additionalProperties": {
@@ -44,24 +46,28 @@
           },
           "counts": {
             "type": "object",
+            "description": "direct -\u003e object{additionalProperties: integer}",
             "additionalProperties": {
               "type": "integer"
             }
           },
           "labels": {
             "type": "object",
+            "description": "pointer -\u003e object{additionalProperties: string}",
             "additionalProperties": {
               "type": "string"
             }
           },
           "names": {
             "type": "array",
+            "description": "direct generic slice -\u003e array of string",
             "items": {
               "type": "string"
             }
           },
           "nested": {
             "type": "array",
+            "description": "slice of generic slice -\u003e array of array of integer",
             "items": {
               "type": "array",
               "items": {

@@ -79,6 +79,7 @@
     "schemas": {
       "datetime_fields.Event": {
         "type": "object",
+        "description": "Event carries time.Time fields directly (no format tag) plus a pointer time.",
         "properties": {
           "createdAt": {
             "type": "string",

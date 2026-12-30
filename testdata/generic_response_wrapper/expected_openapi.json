@@ -49,6 +49,7 @@
     "schemas": {
       "generic_response_wrapper.APIResponse_generic_response_wrapper.Product": {
         "type": "object",
+        "description": "APIResponse is the generic envelope. Internal is a generic field tagged\njson:\"-\": encoding/json never marshals it, so wrapper specialisation must drop\nit from the envelope even though it is bound and assigned at the call site.",
         "properties": {
           "data": {
             "$ref": "#/components/schemas/generic_response_wrapper.Product"
@@ -64,6 +65,7 @@
       },
       "generic_response_wrapper.APIResponse_generic_response_wrapper.User": {
         "type": "object",
+        "description": "APIResponse is the generic envelope. Internal is a generic field tagged\njson:\"-\": encoding/json never marshals it, so wrapper specialisation must drop\nit from the envelope even though it is bound and assigned at the call site.",
         "properties": {
           "data": {
             "$ref": "#/components/schemas/generic_response_wrapper.User"
@@ -79,6 +81,7 @@
       },
       "generic_response_wrapper.Product": {
         "type": "object",
+        "description": "Product is another payload type.",
         "properties": {
           "price": {
             "type": "integer"
@@ -94,6 +97,7 @@
       },
       "generic_response_wrapper.User": {
         "type": "object",
+        "description": "User is one payload type.",
         "properties": {
           "id": {
             "type": "integer"

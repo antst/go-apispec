@@ -85,6 +85,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_chi_middleware.Token": {
         "type": "object",
+        "description": "Token is the resource.",
         "properties": {
           "scope": {
             "type": "string"

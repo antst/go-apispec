@@ -42,6 +42,7 @@
     "schemas": {
       "chi_format_tags.Profile": {
         "type": "object",
+        "description": "Profile carries one field per apispec format.",
         "properties": {
           "email": {
             "type": "string",

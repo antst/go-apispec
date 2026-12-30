@@ -78,6 +78,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_fiber_nested.Member": {
         "type": "object",
+        "description": "Member is a sub-resource.",
         "properties": {
           "id": {
             "type": "string"
@@ -93,6 +94,7 @@
       },
       "github.com_antst_go-apispec_testdata_fiber_nested.Team": {
         "type": "object",
+        "description": "Team is a resource with a map of role-\u003ecount.",
         "properties": {
           "id": {
             "type": "string"

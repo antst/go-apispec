@@ -103,6 +103,7 @@
     "schemas": {
       "error_switch_file_service.MimeMismatchDetail": {
         "type": "object",
+        "description": "MimeMismatchDetail is the nested-pointer field on RejectedContentResponse\n— present in the original file-service code, replicated here so the\ngenerated schema matches the report.",
         "properties": {
           "detectedMime": {
             "type": "string"

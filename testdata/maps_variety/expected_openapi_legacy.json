@@ -32,6 +32,7 @@
     "schemas": {
       "maps_variety.Config": {
         "type": "object",
+        "description": "Config carries several scalar-valued map shapes.",
         "properties": {
           "counts": {
             "type": "object",

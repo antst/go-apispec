@@ -175,6 +175,7 @@
     "schemas": {
       "echo_crud.Book": {
         "type": "object",
+        "description": "Book is the resource.",
         "properties": {
           "author": {
             "type": "string"

@@ -53,6 +53,7 @@
     "schemas": {
       "json_dto.CopyDocumentRequest": {
         "type": "object",
+        "description": "CopyDocumentRequest mirrors the json_dto fixture: string-typed UUID fields\nvalidated at runtime via uuid.Parse, plus two tag-pinned fields.",
         "properties": {
           "authorizationId": {
             "type": "string",
@@ -89,6 +90,7 @@
       },
       "json_dto.CopyDocumentResponse": {
         "type": "object",
+        "description": "CopyDocumentResponse is returned on success; its fields are pinned via tags.",
         "properties": {
           "createdAt": {
             "type": "string",

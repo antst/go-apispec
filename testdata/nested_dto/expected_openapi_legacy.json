@@ -52,6 +52,7 @@
     "schemas": {
       "nested_dto.Address": {
         "type": "object",
+        "description": "Address nests a GeoPoint.",
         "properties": {
           "city": {
             "type": "string"
@@ -71,6 +72,7 @@
       },
       "nested_dto.Company": {
         "type": "object",
+        "description": "Company nests an Address.",
         "properties": {
           "hq": {
             "$ref": "#/components/schemas/nested_dto.Address"
@@ -86,6 +88,7 @@
       },
       "nested_dto.GeoPoint": {
         "type": "object",
+        "description": "GeoPoint is the innermost type.",
         "properties": {
           "lat": {
             "type": "number"
@@ -101,6 +104,7 @@
       },
       "nested_dto.Person": {
         "type": "object",
+        "description": "Person nests a Company and a slice of Addresses.",
         "properties": {
           "addresses": {
             "type": "array",

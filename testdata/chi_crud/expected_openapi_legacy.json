@@ -166,6 +166,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_chi_crud.Widget": {
         "type": "object",
+        "description": "Widget is the resource.",
         "properties": {
           "color": {
             "type": "string"

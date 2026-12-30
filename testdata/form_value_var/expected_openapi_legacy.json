@@ -89,6 +89,7 @@
     "schemas": {
       "form_value_var.UploadResponse": {
         "type": "object",
+        "description": "UploadResponse describes the result of an upload request.",
         "properties": {
           "ok": {
             "type": "boolean"

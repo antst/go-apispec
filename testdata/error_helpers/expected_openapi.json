@@ -190,6 +190,7 @@
     "schemas": {
       "error_helpers.ErrorResponse": {
         "type": "object",
+        "description": "ErrorResponse represents a standard error response.",
         "properties": {
           "code": {
             "type": "integer"
@@ -209,6 +210,7 @@
       },
       "error_helpers.Item": {
         "type": "object",
+        "description": "Item represents an item entity.",
         "properties": {
           "id": {
             "type": "integer"
@@ -224,6 +226,7 @@
       },
       "error_helpers.User": {
         "type": "object",
+        "description": "User represents a user entity.",
         "properties": {
           "id": {
             "type": "integer"

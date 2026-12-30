@@ -115,6 +115,7 @@
     "schemas": {
       "mux_crud.Order": {
         "type": "object",
+        "description": "Order is the resource.",
         "properties": {
           "id": {
             "type": "string"

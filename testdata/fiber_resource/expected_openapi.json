@@ -121,6 +121,7 @@
       },
       "fiber_resource.Geo": {
         "type": "object",
+        "description": "Geo is an optional nested location.",
         "properties": {
           "lat": {
             "type": "number"
@@ -136,6 +137,7 @@
       },
       "fiber_resource.Store": {
         "type": "object",
+        "description": "Store has pointer (optional) fields, a nested object, and a map field.",
         "properties": {
           "hours": {
             "type": "object",

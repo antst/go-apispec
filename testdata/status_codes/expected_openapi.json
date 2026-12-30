@@ -138,6 +138,7 @@
     "schemas": {
       "status_codes.APIError": {
         "type": "object",
+        "description": "APIError is the shared error body.",
         "properties": {
           "code": {
             "type": "string"
@@ -153,6 +154,7 @@
       },
       "status_codes.Job": {
         "type": "object",
+        "description": "Job is the resource.",
         "properties": {
           "id": {
             "type": "string"

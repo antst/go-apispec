@@ -132,6 +132,7 @@
       },
       "gin_nested_groups.Member": {
         "type": "object",
+        "description": "Member is a sub-resource.",
         "properties": {
           "email": {
             "type": "string"
@@ -147,6 +148,7 @@
       },
       "gin_nested_groups.Project": {
         "type": "object",
+        "description": "Project is a resource.",
         "properties": {
           "id": {
             "type": "integer"

@@ -139,6 +139,7 @@
     "schemas": {
       "github.com_antst_go-apispec_testdata_echo_subresources.Author": {
         "type": "object",
+        "description": "Author is the parent resource.",
         "properties": {
           "id": {
             "type": "string"
@@ -154,6 +155,7 @@
       },
       "github.com_antst_go-apispec_testdata_echo_subresources.Book": {
         "type": "object",
+        "description": "Book is the nested resource.",
         "properties": {
           "id": {
             "type": "string"
